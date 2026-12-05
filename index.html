@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umadevi V · Power BI Developer, Chennai</title>
+<meta name="description" content="Umadevi V is a Power BI developer in Chennai with 5+ years of experience in DAX, data modeling, ETL and dashboards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F7FB; --card:#FFFFFF; --ink:#1B2140; --muted:#5B6385; --line:#DDE1EE;
+  --amber:#F2C811; --amber-deep:#B8920A; --teal:#12877B; --plum:#5B3F8C;
+  --head:'Bricolage Grotesque',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#12152B;--card:#1A1F3C;--ink:#EEF0FA;--muted:#A3AAD0;--line:#2D335A;--amber-deep:#F2C811}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font:800 1.15rem var(--head);text-decoration:none}
+.logo i{display:inline-block;width:10px;height:10px;background:var(--amber);border-radius:2px;margin-right:8px}
+nav ul{display:flex;gap:22px;list-style:none;padding:0}
+nav ul a{text-decoration:none;font-size:.95rem;color:var(--muted);font-weight:500}
+nav ul a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:72px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(3rem,7.5vw,5.6rem);font-weight:800}
+.role{margin-top:18px;font:600 clamp(1.2rem,2.4vw,1.55rem) var(--head);color:var(--teal)}
+.lede{margin-top:20px;max-width:34em;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1B2140}
+.btn.primary:hover{filter:brightness(.95)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* the dashboard tile */
+.dash{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 50px -24px rgba(27,33,64,.35)}
+.dash-top{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted);margin-bottom:14px}
+.dots{display:flex;gap:6px}.dots b{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.bars span{flex:1;border-radius:6px 6px 0 0;background:var(--teal);height:var(--h);transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+.bars span:nth-child(3n){background:var(--amber)}
+.bars span:nth-child(5n){background:var(--plum)}
+@keyframes grow{from{transform:scaleY(0)}}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.kpi{background:var(--paper);border-radius:10px;padding:10px 12px}
+.kpi strong{display:block;font:800 1.4rem var(--head)}
+.kpi small{color:var(--muted);font-size:.78rem}
+.dash-note{margin-top:12px;font-size:.78rem;color:var(--muted)}
+
+/* sections */
+section{padding:76px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:34px}
+.split{display:grid;grid-template-columns:260px 1fr;gap:48px}
+.split h2{margin-bottom:0}
+
+.about p{max-width:42em;color:var(--muted)}
+.about p+p{margin-top:14px}
+
+/* timeline: real sequence */
+.tl{position:relative;padding-left:30px;border-left:3px solid var(--line)}
+.job{position:relative;margin-bottom:34px}
+.job::before{content:"";position:absolute;left:-39px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--amber);border:3px solid var(--paper)}
+.job.past::before{background:var(--line)}
+.job h3{font-size:1.4rem}
+.job .where{color:var(--teal);font-weight:600;margin-top:4px}
+.job .when{color:var(--muted);font-size:.95rem}
+.job ul{margin:14px 0 0 18px;padding:0;max-width:44em}
+.job li{margin-bottom:8px;color:var(--muted)}
+.job li::marker{color:var(--amber-deep)}
+
+/* skills */
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skills span{background:var(--card);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-weight:500;font-size:.98rem}
+.skills span:nth-child(4n+1){border-color:var(--amber)}
+.skills span:nth-child(4n+2){border-color:var(--teal)}
+.skills span:nth-child(4n+3){border-color:var(--plum)}
+
+/* capability grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.cap{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:20px 22px}
+.cap:nth-child(2n){border-left-color:var(--amber)}
+.cap:nth-child(3n){border-left-color:var(--plum)}
+.cap h3{font-size:1.15rem;margin-bottom:8px}
+.cap p{font-size:.97rem;color:var(--muted)}
+
+/* project */
+.project{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px}
+.project h3{font-size:1.5rem}
+.project p{margin-top:8px;color:var(--muted)}
+
+/* education */
+.edu{display:grid;gap:18px}
+.edu div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.edu strong{font:700 1.2rem var(--head)}
+.edu span{display:block;color:var(--muted);font-size:.97rem}
+
+/* contact */
+.contact{background:var(--ink);color:#EEF0FA;border-top:0}
+.contact h2{color:#fff}
+.contact p{max-width:34em;color:#B9BFDF;margin-bottom:26px}
+.contact .links{display:flex;flex-wrap:wrap;gap:14px}
+.contact a.btn{border-color:#EEF0FA;color:#EEF0FA}
+.contact a.btn.primary{border-color:var(--amber);color:#1B2140}
+.contact a.btn:not(.primary):hover{background:#EEF0FA;color:var(--ink)}
+footer{padding:22px 0;text-align:center;font-size:.88rem;color:var(--muted)}
+
+@media (max-width:800px){
+  .hero .wrap,.split{grid-template-columns:1fr;gap:28px}
+  .hero{padding:44px 0 56px}
+  nav ul{gap:14px}nav ul li:nth-child(n+4){display:none}
+  section{padding:54px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bars span{animation:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Primary">
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Umadevi V</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Umadevi V</h1>
+      <p class="role">Power BI Developer · 5+ years</p>
+      <p class="lede">I turn scattered spreadsheets and databases into fast, secure dashboards that teams actually use to make decisions. Based in Chennai.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:umadevivenkatasamy@gmail.com">Email me</a>
+        <a class="btn ghost" href="#experience">See my experience</a>
+      </div>
+    </div>
+
+    <aside class="dash" aria-label="Illustrative dashboard">
+      <div class="dash-top"><div class="dots" aria-hidden="true"><b></b><b></b><b></b></div><span>Report view</span></div>
+      <div class="bars" aria-hidden="true">
+        <span style="--h:38%;--i:0"></span><span style="--h:52%;--i:1"></span><span style="--h:46%;--i:2"></span>
+        <span style="--h:68%;--i:3"></span><span style="--h:60%;--i:4"></span><span style="--h:78%;--i:5"></span>
+        <span style="--h:72%;--i:6"></span><span style="--h:92%;--i:7"></span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><strong>5+</strong><small>years in Power BI</small></div>
+        <div class="kpi"><strong>DAX</strong><small>time intelligence</small></div>
+        <div class="kpi"><strong>RLS</strong><small>role-based access</small></div>
+      </div>
+      <p class="dash-note">Illustrative chart, not real data.</p>
+    </aside>
+  </div>
+</header>
+
+<section id="about" class="about">
+  <div class="wrap split">
+    <h2>About</h2>
+    <div>
+      <p>I have 6 years in BI development, including 5 years focused on Power BI Desktop, Power BI Service, Oracle and SQL Server. I design reports and dashboards that deliver clear business insight, and I build the data models underneath so they stay fast as the data grows.</p>
+      <p>I enjoy working with stakeholders early: gathering requirements, setting expectations and making sure the finished report gets adopted. My earlier MicroStrategy experience helps me shorten delivery timelines and choose the right visuals.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap split">
+    <h2>Experience</h2>
+    <div class="tl">
+      <article class="job">
+        <h3>Power BI Developer</h3>
+        <p class="where">TGK Streamline Solutions · Client: Sciflare Technologies Pvt Ltd</p>
+        <p class="when">Aug 2019 – Present</p>
+        <ul>
+          <li>Migrated legacy Excel and Access reports into Power BI dashboards with optimized data models and DAX, enabling automated refresh.</li>
+          <li>Built and enhanced dashboards with shorter load times, better usability and streamlined data workflows.</li>
+          <li>Published reports to Power BI Service, scheduled refreshes and set up incremental refresh for large datasets.</li>
+          <li>Implemented row-level security and managed the on-premises data gateway for secure access to local sources.</li>
+        </ul>
+      </article>
+      <article class="job past">
+        <h3>Assistant Professor</h3>
+        <p class="where">A.M Jain College</p>
+        <p class="when">2017 – 2018</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap split">
+    <h2>Skills</h2>
+    <div class="skills">
+      <span>Power BI Desktop</span><span>Power BI Service</span><span>Power Query Editor</span>
+      <span>Data Modeling</span><span>ETL</span><span>DAX</span><span>Data Visualization</span>
+      <span>Report Builder</span><span>SQL</span><span>Advanced Excel</span>
+      <span>Oracle</span><span>SQL Server</span><span>MicroStrategy</span>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>What I deliver</h2>
+    <div class="grid">
+      <div class="cap"><h3>Data modeling</h3><p>Relationships, joins and models tuned for performance, with calculated columns, measures and KPIs that track long-term results.</p></div>
+      <div class="cap"><h3>Advanced DAX</h3><p>Time intelligence, conditional calculations and advanced filtering for complex business logic.</p></div>
+      <div class="cap"><h3>ETL and SQL</h3><p>Extraction and transformation from SQL Server, Oracle, Excel and cloud sources using Power Query, stored procedures and views.</p></div>
+      <div class="cap"><h3>Interactive exploration</h3><p>Drill-through and drill-down reports, parameters and hierarchies for deeper segmentation.</p></div>
+      <div class="cap"><h3>Security and governance</h3><p>Row-level security, gateway setup and scheduled refresh on Power BI Service.</p></div>
+      <div class="cap"><h3>Performance tuning</h3><p>Faster load times through model optimization, query tuning and incremental refresh.</p></div>
+    </div>
+
+    <h2 style="margin-top:56px">Project</h2>
+    <div class="project">
+      <h3>Assurity Life Insurance Company</h3>
+      <p>Client project delivered as a Power BI developer. Ask me about the dashboards, data model and refresh setup.</p>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap split">
+    <h2>Education</h2>
+    <div class="edu">
+      <div><strong>Master of Philosophy, 2014</strong><span>Presidency College of Arts and Science, Chennai</span></div>
+      <div><strong>Master of Computer Applications, 2012</strong><span>P.S.N.A College of Engineering &amp; Technology, Dindigul</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let’s talk about your data</h2>
+    <p>Looking for a Power BI developer who can take a report from requirements to a refreshed, secure dashboard? Get in touch.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:umadevivenkatasamy@gmail.com">umadevivenkatasamy@gmail.com</a>
+      <a class="btn" href="tel:+919042887613">9042887613</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="y">2026</span> Umadevi V · Chennai</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
